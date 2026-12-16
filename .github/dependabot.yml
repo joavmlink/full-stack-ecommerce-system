@@ -27,4 +27,4 @@ updates:
       default-days: 14
     groups:
       codeql:
-        patterns: ['github/codeql-action']
+        patterns: ['github/codeql-action*']
