@@ -1,0 +1,47 @@
+{
+  "name": "e-commerce-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": "26.x",
+    "npm": ">=11.20 <12"
+  },
+  "scripts": {
+    "prepare": "node scripts/install-hooks.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "build": "npm run build --workspaces --if-present",
+    "test": "npm run test:scripts && npm test --workspaces --if-present",
+    "test:scripts": "node --test scripts/tests/",
+    "test:e2e": "npm run test:e2e --workspace frontend --if-present",
+    "test:e2e:prod": "npm run test:e2e:prod --workspace frontend --if-present",
+    "check:versions": "node scripts/check-versions.mjs",
+    "check:release-age": "node scripts/check-release-age.mjs",
+    "check:licenses": "node scripts/check-licenses.mjs",
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "audit": "npm audit --omit=dev --audit-level=low && npm audit signatures",
+    "sbom": "npm sbom --package-lock-only --sbom-format cyclonedx > docs/legal/sbom.cdx.json",
+    "verify": "node scripts/verify.mjs",
+    "verify:docs": "node scripts/verify.mjs --docs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.6",
+    "eslint": "10.15.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "prettier": "3.9.10",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

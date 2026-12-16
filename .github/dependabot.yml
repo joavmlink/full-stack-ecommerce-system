@@ -1,0 +1,30 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    open-pull-requests-limit: 10
+    groups:
+      lint:
+        patterns: ['eslint', '@eslint/*', 'typescript-eslint', '@typescript-eslint/*', 'eslint-plugin-*', 'prettier']
+      react:
+        patterns: ['react', 'react-dom', '@types/react', '@types/react-dom', 'react-router']
+      vite-tailwind:
+        patterns: ['vite', '@vitejs/*', 'tailwindcss', '@tailwindcss/*']
+      pglite:
+        patterns: ['@electric-sql/pglite', '@electric-sql/pglite-socket']
+      playwright:
+        patterns: ['@playwright/test']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      codeql:
+        patterns: ['github/codeql-action']

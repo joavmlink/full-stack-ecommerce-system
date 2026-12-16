@@ -1,0 +1,52 @@
+title = "Project secret rules (gitleaks defaults plus provider-specific rules)"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "mercadopago-access-token"
+description = "Mercado Pago access token"
+regex = '''\b(?:APP_USR|TEST)-\d{10,}-\d{6}-[0-9a-f]{32}-\d{6,}\b'''
+keywords = ["app_usr-", "test-"]
+
+[[rules]]
+id = "stripe-secret-key"
+description = "Stripe secret or restricted key"
+regex = '''\b(?:sk|rk)_(?:live|test)_[0-9A-Za-z]{16,}\b'''
+keywords = ["sk_live_", "sk_test_", "rk_live_", "rk_test_"]
+
+[[rules]]
+id = "stripe-webhook-secret"
+description = "Stripe webhook signing secret"
+regex = '''\bwhsec_[0-9A-Za-z]{16,}\b'''
+keywords = ["whsec_"]
+
+[[rules]]
+id = "neon-password"
+description = "Neon database password"
+regex = '''\bnpg_[0-9A-Za-z]{12,}\b'''
+keywords = ["npg_"]
+
+[[rules]]
+id = "vercel-blob-token"
+description = "Vercel Blob read-write token"
+regex = '''\bvercel_blob_rw_[0-9A-Za-z]{8,}_[0-9A-Za-z]{16,}\b'''
+keywords = ["vercel_blob_rw_"]
+
+[[rules]]
+id = "auth0-client-secret"
+description = "Auth0 client secret assignment"
+regex = '''AUTH0_CLIENT_SECRET["']?\s*[:=]\s*["']?([0-9A-Za-z_-]{32,})'''
+secretGroup = 1
+keywords = ["auth0_client_secret"]
+
+[[rules]]
+id = "connection-string-with-password"
+description = "Database connection string with an embedded password"
+regex = '''\b(?:postgres(?:ql)?|mysql|mongodb(?:\+srv)?|rediss?)://[^\s:@/'"]*:([^\s@/'"]+)@'''
+secretGroup = 1
+keywords = ["postgres://", "postgresql://", "mysql://", "mongodb", "redis"]
+[[rules.allowlists]]
+description = "Obviously fake test credentials and placeholders"
+regexTarget = "match"
+regexes = ['''not-a-real''', ''':\$\{''', ''':<[^>]+>@''']

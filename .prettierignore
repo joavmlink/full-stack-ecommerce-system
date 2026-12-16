@@ -1,0 +1,8 @@
+package-lock.json
+**/dist/
+coverage/
+backend/data/
+frontend/test-results*/
+frontend/playwright-report/
+docs/legal/sbom*.json
+docs/legal/third-party-licenses.md

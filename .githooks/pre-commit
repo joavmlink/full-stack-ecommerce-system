@@ -1,0 +1,7 @@
+#!/bin/sh
+# Pre-commit gate: identity, secrets in the staged changes, typecheck and lint.
+set -e
+node scripts/check-git-identity.mjs --config
+node scripts/check-secrets.mjs --staged
+npm run --silent typecheck
+npm run --silent lint

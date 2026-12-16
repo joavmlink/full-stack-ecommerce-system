@@ -1,0 +1,6 @@
+#!/bin/sh
+# Pre-push gate: protected branches and noreply identity on every outgoing commit,
+# then the full verification (which includes the secret scans).
+set -e
+node scripts/check-git-identity.mjs --push
+npm run --silent verify
